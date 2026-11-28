@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Preguntas</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <main class="menu">
+        <h1 id="titulo">Juego de Preguntas</h1>
+        <p class="subtitulo">Levanta una tarjeta y responde la pregunta de su categoría</p>
+
+        <nav class="menu-opciones">
+            <a class="opcion" href="juego.html" style="--color:#5f2f66">
+                <span class="icono">🎴</span> Jugar
+                <small>Abrir el tablero de tarjetas</small>
+            </a>
+            <a class="opcion" href="configuracion.html" style="--color:#4a3b75">
+                <span class="icono">⚙️</span> Configurar
+                <small>Ajustes del juego y categorías</small>
+            </a>
+            <a class="opcion" href="preguntas.html" style="--color:#4d4d12">
+                <span class="icono">📝</span> Preguntas
+                <small>Cargar y editar preguntas</small>
+            </a>
+        </nav>
+
+        <p id="estado" class="estado-menu">Cargando…</p>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/menu.js"></script>
+</body>
+</html>

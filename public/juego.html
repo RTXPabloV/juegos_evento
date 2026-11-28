@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jugar</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="barra">
+        <h1 id="titulo-juego">Juego de Preguntas</h1>
+        <div class="acciones-barra">
+            <span id="progreso" class="progreso"></span>
+            <button id="btn-reiniciar" class="btn">↺ Reiniciar</button>
+            <a href="index.html" class="btn">☰ Menú</a>
+        </div>
+    </header>
+
+    <main class="contenedor-juego">
+        <section id="tablero" class="tablero">
+            <div class="tablero-vacio">Cargando tablero…</div>
+        </section>
+    </main>
+
+    <!-- Carta grande que se levanta y voltea -->
+    <div id="modal" class="modal oculto">
+        <div class="escena">
+            <div class="carta-grande">
+                <div class="cara frente">
+                    <span class="frente-cat"></span>
+                    <span class="frente-icono">?</span>
+                </div>
+                <div class="cara dorso">
+                    <div class="dorso-cat"></div>
+                    <div class="temporizador">
+                        <div class="temporizador-pista"><div class="temporizador-barra"></div></div>
+                        <span class="temporizador-num"></span>
+                    </div>
+                    <p class="pregunta-texto"></p>
+                    <div class="respuesta oculto"><strong>Respuesta:</strong> <span class="respuesta-texto"></span></div>
+                    <div class="acciones">
+                        <button id="btn-respuesta" class="btn">👁 Ver respuesta</button>
+                        <button id="btn-cerrar" class="btn btn-primario">Listo ✓</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/juego.js"></script>
+</body>
+</html>

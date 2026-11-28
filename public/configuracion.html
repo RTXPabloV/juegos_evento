@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurar juego</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="barra">
+        <h1>⚙️ Configurar juego</h1>
+        <div class="acciones-barra">
+            <a href="preguntas.html" class="btn">📝 Preguntas</a>
+            <a href="juego.html" class="btn">🎴 Jugar</a>
+            <a href="index.html" class="btn">☰ Menú</a>
+        </div>
+    </header>
+
+    <main class="contenedor rejilla-2">
+        <!-- Ajustes generales -->
+        <form id="form-config" class="panel">
+            <h2>Ajustes del juego</h2>
+            <label>Título del juego
+                <input type="text" name="titulo" maxlength="100" required>
+            </label>
+            <label>Tarjetas por categoría (1 a 8)
+                <input type="number" name="cartas_por_categoria" min="1" max="8" required>
+            </label>
+            <label>Tiempo por pregunta en segundos (0 = sin límite)
+                <input type="number" name="tiempo_segundos" min="0" max="600" required>
+            </label>
+            <label class="check"><input type="checkbox" name="mostrar_respuesta"> Permitir ver la respuesta</label>
+            <label class="check"><input type="checkbox" name="no_repetir"> No repetir preguntas en la misma partida</label>
+            <div class="botonera">
+                <button type="submit" class="btn btn-primario">Guardar ajustes</button>
+            </div>
+        </form>
+
+        <!-- Categorías -->
+        <section class="panel">
+            <h2>Categorías</h2>
+            <p class="ayuda">Cada categoría es una columna del tablero. Edita la fila y pulsa 💾 para guardar.</p>
+
+            <form id="form-categoria" class="fila-form" style="margin-bottom:18px">
+                <label>Nueva categoría
+                    <input type="text" name="nombre" maxlength="100" placeholder="Ej.: Cultura general" required>
+                </label>
+                <input type="color" name="color" value="#5b2e2e" title="Color de la tarjeta">
+                <button type="submit" class="btn btn-primario">+ Agregar</button>
+            </form>
+
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Color</th>
+                        <th>Nombre</th>
+                        <th style="width:80px">Orden</th>
+                        <th>Activa</th>
+                        <th>Preguntas</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="lista-categorias">
+                    <tr><td colspan="6" class="vacio">Cargando…</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/configuracion.js"></script>
+</body>
+</html>

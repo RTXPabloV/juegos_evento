@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cargar preguntas</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <header class="barra">
+        <h1>📝 Cargar preguntas</h1>
+        <div class="acciones-barra">
+            <a href="configuracion.html" class="btn">⚙️ Configurar</a>
+            <a href="juego.html" class="btn">🎴 Jugar</a>
+            <a href="index.html" class="btn">☰ Menú</a>
+        </div>
+    </header>
+
+    <main class="contenedor rejilla-2">
+        <div>
+            <!-- Alta / edición -->
+            <form id="form-pregunta" class="panel">
+                <h2 id="titulo-form">Nueva pregunta</h2>
+                <input type="hidden" name="id">
+                <label>Categoría
+                    <select name="categoria_id" class="select-categorias" required></select>
+                </label>
+                <label>Pregunta
+                    <textarea name="pregunta" rows="3" required placeholder="Escribe la pregunta…"></textarea>
+                </label>
+                <label>Respuesta (opcional)
+                    <textarea name="respuesta" rows="2" placeholder="Se muestra al pulsar «Ver respuesta»"></textarea>
+                </label>
+                <div class="botonera">
+                    <button type="submit" class="btn btn-primario" id="btn-guardar">Guardar</button>
+                    <button type="button" class="btn oculto" id="btn-cancelar">Cancelar edición</button>
+                </div>
+            </form>
+
+            <!-- Carga masiva -->
+            <form id="form-importar" class="panel">
+                <h2>Carga rápida</h2>
+                <p class="ayuda">Una pregunta por línea. Si quieres agregar la respuesta, sepárala con <b>|</b></p>
+                <label>Categoría
+                    <select name="categoria_id" class="select-categorias" required></select>
+                </label>
+                <label>Preguntas
+                    <textarea name="texto" rows="7" required placeholder="¿Qué significa HTML? | HyperText Markup Language&#10;¿Qué es Slim? | Un microframework PHP&#10;Nombra un sistema operativo"></textarea>
+                </label>
+                <button type="submit" class="btn btn-primario">Importar</button>
+            </form>
+        </div>
+
+        <!-- Listado -->
+        <section class="panel">
+            <div class="cabecera-lista">
+                <label>Filtrar por categoría
+                    <select id="filtro-categoria">
+                        <option value="">Todas</option>
+                    </select>
+                </label>
+                <span id="contador" class="texto-suave"></span>
+            </div>
+            <table class="tabla">
+                <thead>
+                    <tr>
+                        <th>Categoría</th>
+                        <th>Pregunta</th>
+                        <th>Respuesta</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="lista-preguntas">
+                    <tr><td colspan="4" class="vacio">Cargando…</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/comun.js"></script>
+    <script src="js/preguntas.js"></script>
+</body>
+</html>

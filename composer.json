@@ -1,0 +1,16 @@
+{
+    "name": "app/juego-preguntas",
+    "description": "Juego de tarjetas de preguntas por categoría (Slim 4 + MySQL + jQuery)",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "slim/slim": "^4.12",
+        "slim/psr7": "^1.6"
+    },
+    "scripts": {
+        "start": [
+            "Composer\\Config::disableProcessTimeout",
+            "php -S localhost:8080 -t public public/index.php"
+        ]
+    }
+}
